@@ -12,6 +12,7 @@
 
   function colorClass(id) {
     if (id === "seroni-java") return "tb-java";
+    if (id === "seroni-java-native") return "tb-java-native";
     if (id === "seroni-go") return "tb-go";
     if (id === "seroni-rust") return "tb-rust";
     if (id === "seroni-ts-bun") return "tb-ts-bun";
@@ -177,11 +178,12 @@
         <div class="tb-bars">${tpBars}</div>
         <div class="tb-footer">
           <div class="tb-legend">
-            <span class="tb-leg"><span class="tb-dot tb-java"></span>Seroni Java (Vert.x io_uring)</span>
+            <span class="tb-leg"><span class="tb-dot tb-java"></span>Seroni Java JVM (Vert.x io_uring)</span>
+            <span class="tb-leg"><span class="tb-dot tb-java-native"></span>Seroni Java Native PGO</span>
             <span class="tb-leg"><span class="tb-dot tb-go"></span>Seroni Go (net/http + pgxpool)</span>
             <span class="tb-leg"><span class="tb-dot tb-rust"></span>Seroni Rust (hyper + sqlx)</span>
-            <span class="tb-leg"><span class="tb-dot tb-ts-bun"></span>Seroni TS (Bun.serve + Bun.SQL)</span>
-            <span class="tb-leg"><span class="tb-dot tb-ts-node"></span>Seroni TS (Node uWS + postgres.js)</span>
+            <span class="tb-leg"><span class="tb-dot tb-ts-bun"></span>Seroni TS (Bun AOT, multi-core)</span>
+            <span class="tb-leg"><span class="tb-dot tb-ts-node"></span>Seroni TS (Node uWS, multi-core)</span>
           </div>
           <span class="tb-foot">Higher is better · 0 errors</span>
         </div>
@@ -220,14 +222,14 @@
           <div class="tb-seg" role="group" aria-label="Scaling route">${scaleBtns}</div>
         </div>
         <div class="tb-bars">${scaleBars}</div>
-        <div class="tb-footer"><span class="tb-foot">Bars top to bottom: 1 CPU · 2 CPUs · 4 CPUs · TypeScript is single-process (scales horizontally across replicas)</span></div>
+        <div class="tb-footer"><span class="tb-foot">Bars top to bottom: 1 CPU · 2 CPUs · 4 CPUs · TypeScript scales across cores via <code>HTTP_WORKERS=auto</code> (Linux <code>SO_REUSEPORT</code>)</span></div>
       </div>
 
       <div class="tb-card">
         <div class="tb-header">
           <div>
             <div class="tb-kicker">Complete Verified Numbers · ${esc(tierMeta.label)} (CPUs ${esc(tierMeta.cpus)})</div>
-            <h3 class="tb-title">All Five Seroni Runtimes — ${esc(tierMeta.label)}</h3>
+            <h3 class="tb-title">All Six Seroni Runtimes — ${esc(tierMeta.label)}</h3>
           </div>
           <div class="tb-seg" role="group" aria-label="Pinned Linux CPUs">${tierBtns}</div>
         </div>
@@ -275,7 +277,7 @@
     });
   }
 
-  fetch("/assets/seroni-benchmarks.json?v=20261215")
+  fetch("/assets/seroni-benchmarks.json?v=20261215b")
     .then((r) => r.json())
     .then((json) => {
       data = json;

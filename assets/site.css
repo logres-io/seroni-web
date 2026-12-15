@@ -270,11 +270,13 @@ tr:last-child td { border-bottom: none; }
 .tb-bar.tb-t1 { opacity: 0.36; }
 .tb-bar.tb-t2 { opacity: 0.68; }
 .tb-java { background: #4F46E5; }
+.tb-java-native { background: #7C3AED; }
 .tb-go { background: #059669; }
 .tb-rust { background: #EA580C; }
 .tb-ts-bun { background: #D97706; }
 .tb-ts-node { background: #0284C7; }
 [data-theme="dark"] .tb-java { background: #818CF8; }
+[data-theme="dark"] .tb-java-native { background: #A78BFA; }
 [data-theme="dark"] .tb-go { background: #34D399; }
 [data-theme="dark"] .tb-rust { background: #FB923C; }
 [data-theme="dark"] .tb-ts-bun { background: #FBBF24; }
