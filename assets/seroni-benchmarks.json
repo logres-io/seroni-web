@@ -1,0 +1,985 @@
+{
+  "meta": {
+    "runDate": "2026-12-14",
+    "host": "GCP c3-standard-22-lssd (Intel Xeon Platinum 8481C Sapphire Rapids, 22 vCPUs, Local NVMe SSD, Ubuntu 24.04 / Linux 7.0) · App pinned to 1, 2, or 4 CPUs · wrk on CPUs 4–7 · PostgreSQL 18.7 (synchronous_commit=on, Local NVMe) on CPUs 8–12",
+    "load": "wrk -t4 -c64 -d8s --latency after 5s warmup · 0 errors across every reported run"
+  },
+  "tiers": [
+    {
+      "id": "4",
+      "label": "4 CPUs",
+      "cpus": "0–3"
+    },
+    {
+      "id": "2",
+      "label": "2 CPUs",
+      "cpus": "0–1"
+    },
+    {
+      "id": "1",
+      "label": "1 CPU",
+      "cpus": "0"
+    }
+  ],
+  "routes": [
+    {
+      "id": "post",
+      "label": "GET /api/posts/{id}",
+      "short": "1-Row PG Read",
+      "desc": "Single-row PostgreSQL 18 lookup by primary key, serialized to JSON"
+    },
+    {
+      "id": "posts",
+      "label": "GET /api/posts?page=N",
+      "short": "15-Row Paginated",
+      "desc": "Paginated 15-row PostgreSQL query with eager User + comments count"
+    },
+    {
+      "id": "comment",
+      "label": "POST /api/posts/{id}/comments",
+      "short": "PG Write Tx",
+      "desc": "Validated JSON body, DB exists check, insert comment + update post in one ACID transaction"
+    },
+    {
+      "id": "json",
+      "label": "GET /api/json",
+      "short": "Plain JSON",
+      "desc": "Small JSON payload, zero database calls"
+    },
+    {
+      "id": "text",
+      "label": "GET /api/text",
+      "short": "Plain Text",
+      "desc": "Plain text response, zero database calls"
+    },
+    {
+      "id": "echo",
+      "label": "GET /api/echo/{name}/{n}",
+      "short": "Route Params",
+      "desc": "Regex-constrained path parameters, zero database calls"
+    }
+  ],
+  "byTier": {
+    "1": [
+      {
+        "id": "seroni-java",
+        "name": "Seroni Java (Vert.x io_uring + VirtualConnectionPool)",
+        "short": "Seroni Java",
+        "family": "seroni-java",
+        "badge": "Java 25 io_uring",
+        "group": "seroni",
+        "startupMs": 1620,
+        "idleMb": 99,
+        "peakMb": 824,
+        "metrics": {
+          "text": {
+            "rps": 56066,
+            "cold": 0,
+            "p50": "900 µs",
+            "p99": "5.08 ms",
+            "memMb": 823,
+            "cores": 1
+          },
+          "json": {
+            "rps": 78308,
+            "cold": 0,
+            "p50": "754 µs",
+            "p99": "2.01 ms",
+            "memMb": 824,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 78205,
+            "cold": 0,
+            "p50": "753 µs",
+            "p99": "1.58 ms",
+            "memMb": 787,
+            "cores": 1
+          },
+          "post": {
+            "rps": 21648,
+            "cold": 0,
+            "p50": "2.51 ms",
+            "p99": "7.64 ms",
+            "memMb": 780,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 6333,
+            "cold": 0,
+            "p50": "9.94 ms",
+            "p99": "14.62 ms",
+            "memMb": 735,
+            "cores": 1
+          },
+          "comment": {
+            "rps": 6828,
+            "cold": 0,
+            "p50": "8.42 ms",
+            "p99": "21.64 ms",
+            "memMb": 734,
+            "cores": 1
+          }
+        }
+      },
+      {
+        "id": "seroni-go",
+        "name": "Seroni Go (net/http + pgxpool)",
+        "short": "Seroni Go",
+        "family": "seroni-go",
+        "badge": "Go 1.27",
+        "group": "seroni",
+        "startupMs": 67,
+        "idleMb": 2,
+        "peakMb": 31,
+        "metrics": {
+          "text": {
+            "rps": 65423,
+            "cold": 0,
+            "p50": "980 µs",
+            "p99": "2.29 ms",
+            "memMb": 19,
+            "cores": 1
+          },
+          "json": {
+            "rps": 58119,
+            "cold": 0,
+            "p50": "1.10 ms",
+            "p99": "2.61 ms",
+            "memMb": 20,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 62488,
+            "cold": 0,
+            "p50": "1.03 ms",
+            "p99": "2.49 ms",
+            "memMb": 20,
+            "cores": 1
+          },
+          "post": {
+            "rps": 22366,
+            "cold": 0,
+            "p50": "2.75 ms",
+            "p99": "5.85 ms",
+            "memMb": 25,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 4704,
+            "cold": 0,
+            "p50": "13.23 ms",
+            "p99": "18.46 ms",
+            "memMb": 31,
+            "cores": 1
+          },
+          "comment": {
+            "rps": 6225,
+            "cold": 0,
+            "p50": "9.72 ms",
+            "p99": "15.72 ms",
+            "memMb": 29,
+            "cores": 1
+          }
+        }
+      },
+      {
+        "id": "seroni-rust",
+        "name": "Seroni Rust (hyper + sqlx)",
+        "short": "Seroni Rust",
+        "family": "seroni-rust",
+        "badge": "Rust 1.100",
+        "group": "seroni",
+        "startupMs": 67,
+        "idleMb": 1,
+        "peakMb": 4,
+        "metrics": {
+          "text": {
+            "rps": 102583,
+            "cold": 0,
+            "p50": "631 µs",
+            "p99": "674 µs",
+            "memMb": 3,
+            "cores": 1
+          },
+          "json": {
+            "rps": 101801,
+            "cold": 0,
+            "p50": "635 µs",
+            "p99": "672 µs",
+            "memMb": 3,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 96645,
+            "cold": 0,
+            "p50": "670 µs",
+            "p99": "710 µs",
+            "memMb": 3,
+            "cores": 1
+          },
+          "post": {
+            "rps": 28049,
+            "cold": 0,
+            "p50": "2.24 ms",
+            "p99": "2.67 ms",
+            "memMb": 4,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 6306,
+            "cold": 0,
+            "p50": "10.15 ms",
+            "p99": "11.06 ms",
+            "memMb": 4,
+            "cores": 1
+          },
+          "comment": {
+            "rps": 6968,
+            "cold": 0,
+            "p50": "8.84 ms",
+            "p99": "13.77 ms",
+            "memMb": 4,
+            "cores": 1
+          }
+        }
+      },
+      {
+        "id": "seroni-ts-bun",
+        "name": "Seroni TS (Bun.serve + Bun.SQL)",
+        "short": "Seroni TS Bun",
+        "family": "seroni-ts-bun",
+        "badge": "Bun 1.4",
+        "group": "seroni",
+        "startupMs": 94,
+        "idleMb": 5,
+        "peakMb": 29,
+        "metrics": {
+          "text": {
+            "rps": 73387,
+            "cold": 0,
+            "p50": "850 µs",
+            "p99": "1.15 ms",
+            "memMb": 17,
+            "cores": 1
+          },
+          "json": {
+            "rps": 72490,
+            "cold": 0,
+            "p50": "860 µs",
+            "p99": "1.16 ms",
+            "memMb": 15,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 71590,
+            "cold": 0,
+            "p50": "880 µs",
+            "p99": "1.15 ms",
+            "memMb": 16,
+            "cores": 1
+          },
+          "post": {
+            "rps": 30145,
+            "cold": 0,
+            "p50": "2.10 ms",
+            "p99": "2.97 ms",
+            "memMb": 20,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 5435,
+            "cold": 0,
+            "p50": "11.17 ms",
+            "p99": "23.10 ms",
+            "memMb": 28,
+            "cores": 1
+          },
+          "comment": {
+            "rps": 7186,
+            "cold": 0,
+            "p50": "8.46 ms",
+            "p99": "13.99 ms",
+            "memMb": 29,
+            "cores": 0.9
+          }
+        }
+      },
+      {
+        "id": "seroni-ts-node",
+        "name": "Seroni TS (Node uWebSockets.js + postgres.js)",
+        "short": "Seroni TS Node",
+        "family": "seroni-ts-node",
+        "badge": "Node 24 uWS",
+        "group": "seroni",
+        "startupMs": 152,
+        "idleMb": 20,
+        "peakMb": 183,
+        "metrics": {
+          "text": {
+            "rps": 47091,
+            "cold": 0,
+            "p50": "1.33 ms",
+            "p99": "1.55 ms",
+            "memMb": 40,
+            "cores": 1
+          },
+          "json": {
+            "rps": 46617,
+            "cold": 0,
+            "p50": "1.34 ms",
+            "p99": "1.64 ms",
+            "memMb": 40,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 45905,
+            "cold": 0,
+            "p50": "1.37 ms",
+            "p99": "1.59 ms",
+            "memMb": 41,
+            "cores": 1
+          },
+          "post": {
+            "rps": 9929,
+            "cold": 0,
+            "p50": "6.05 ms",
+            "p99": "17.49 ms",
+            "memMb": 168,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 2259,
+            "cold": 0,
+            "p50": "25.75 ms",
+            "p99": "48.85 ms",
+            "memMb": 180,
+            "cores": 1
+          },
+          "comment": {
+            "rps": 2353,
+            "cold": 0,
+            "p50": "25.60 ms",
+            "p99": "49.42 ms",
+            "memMb": 183,
+            "cores": 1
+          }
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "seroni-java",
+        "name": "Seroni Java (Vert.x io_uring + VirtualConnectionPool)",
+        "short": "Seroni Java",
+        "family": "seroni-java",
+        "badge": "Java 25 io_uring",
+        "group": "seroni",
+        "startupMs": 907,
+        "idleMb": 102,
+        "peakMb": 750,
+        "metrics": {
+          "text": {
+            "rps": 122429,
+            "cold": 0,
+            "p50": "420 µs",
+            "p99": "3.24 ms",
+            "memMb": 750,
+            "cores": 1.9
+          },
+          "json": {
+            "rps": 134104,
+            "cold": 0,
+            "p50": "407 µs",
+            "p99": "2.94 ms",
+            "memMb": 721,
+            "cores": 1.9
+          },
+          "echo": {
+            "rps": 135677,
+            "cold": 0,
+            "p50": "414 µs",
+            "p99": "1.48 ms",
+            "memMb": 663,
+            "cores": 1.9
+          },
+          "post": {
+            "rps": 40892,
+            "cold": 0,
+            "p50": "1.54 ms",
+            "p99": "4.09 ms",
+            "memMb": 651,
+            "cores": 2
+          },
+          "posts": {
+            "rps": 10531,
+            "cold": 0,
+            "p50": "6.76 ms",
+            "p99": "11.63 ms",
+            "memMb": 655,
+            "cores": 2
+          },
+          "comment": {
+            "rps": 10868,
+            "cold": 0,
+            "p50": "5.98 ms",
+            "p99": "12.73 ms",
+            "memMb": 672,
+            "cores": 1.8
+          }
+        }
+      },
+      {
+        "id": "seroni-go",
+        "name": "Seroni Go (net/http + pgxpool)",
+        "short": "Seroni Go",
+        "family": "seroni-go",
+        "badge": "Go 1.27",
+        "group": "seroni",
+        "startupMs": 79,
+        "idleMb": 3,
+        "peakMb": 32,
+        "metrics": {
+          "text": {
+            "rps": 116275,
+            "cold": 0,
+            "p50": "530 µs",
+            "p99": "2.43 ms",
+            "memMb": 21,
+            "cores": 1.9
+          },
+          "json": {
+            "rps": 104310,
+            "cold": 0,
+            "p50": "589 µs",
+            "p99": "2.30 ms",
+            "memMb": 21,
+            "cores": 1.9
+          },
+          "echo": {
+            "rps": 111197,
+            "cold": 0,
+            "p50": "553 µs",
+            "p99": "2.53 ms",
+            "memMb": 21,
+            "cores": 1.9
+          },
+          "post": {
+            "rps": 31459,
+            "cold": 0,
+            "p50": "1.81 ms",
+            "p99": "5.72 ms",
+            "memMb": 26,
+            "cores": 1.7
+          },
+          "posts": {
+            "rps": 7280,
+            "cold": 0,
+            "p50": "8.09 ms",
+            "p99": "15.83 ms",
+            "memMb": 32,
+            "cores": 1.8
+          },
+          "comment": {
+            "rps": 7735,
+            "cold": 0,
+            "p50": "8.28 ms",
+            "p99": "14.31 ms",
+            "memMb": 29,
+            "cores": 1.4
+          }
+        }
+      },
+      {
+        "id": "seroni-rust",
+        "name": "Seroni Rust (hyper + sqlx)",
+        "short": "Seroni Rust",
+        "family": "seroni-rust",
+        "badge": "Rust 1.100",
+        "group": "seroni",
+        "startupMs": 67,
+        "idleMb": 1,
+        "peakMb": 5,
+        "metrics": {
+          "text": {
+            "rps": 173619,
+            "cold": 0,
+            "p50": "367 µs",
+            "p99": "555 µs",
+            "memMb": 3,
+            "cores": 2
+          },
+          "json": {
+            "rps": 171322,
+            "cold": 0,
+            "p50": "373 µs",
+            "p99": "568 µs",
+            "memMb": 3,
+            "cores": 2
+          },
+          "echo": {
+            "rps": 163161,
+            "cold": 0,
+            "p50": "394 µs",
+            "p99": "595 µs",
+            "memMb": 4,
+            "cores": 2
+          },
+          "post": {
+            "rps": 38131,
+            "cold": 0,
+            "p50": "1.68 ms",
+            "p99": "1.90 ms",
+            "memMb": 5,
+            "cores": 2
+          },
+          "posts": {
+            "rps": 8794,
+            "cold": 0,
+            "p50": "7.27 ms",
+            "p99": "8.10 ms",
+            "memMb": 5,
+            "cores": 1.9
+          },
+          "comment": {
+            "rps": 10059,
+            "cold": 0,
+            "p50": "5.91 ms",
+            "p99": "11.01 ms",
+            "memMb": 5,
+            "cores": 1.8
+          }
+        }
+      },
+      {
+        "id": "seroni-ts-bun",
+        "name": "Seroni TS (Bun.serve + Bun.SQL)",
+        "short": "Seroni TS Bun",
+        "family": "seroni-ts-bun",
+        "badge": "Bun 1.4",
+        "group": "seroni",
+        "startupMs": 98,
+        "idleMb": 5,
+        "peakMb": 27,
+        "metrics": {
+          "text": {
+            "rps": 73142,
+            "cold": 0,
+            "p50": "860 µs",
+            "p99": "1.14 ms",
+            "memMb": 16,
+            "cores": 1
+          },
+          "json": {
+            "rps": 72494,
+            "cold": 0,
+            "p50": "870 µs",
+            "p99": "1.14 ms",
+            "memMb": 16,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 71463,
+            "cold": 0,
+            "p50": "880 µs",
+            "p99": "1.16 ms",
+            "memMb": 17,
+            "cores": 1
+          },
+          "post": {
+            "rps": 29734,
+            "cold": 0,
+            "p50": "2.13 ms",
+            "p99": "3.11 ms",
+            "memMb": 21,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 5538,
+            "cold": 0,
+            "p50": "10.96 ms",
+            "p99": "22.34 ms",
+            "memMb": 27,
+            "cores": 1
+          },
+          "comment": {
+            "rps": 7244,
+            "cold": 0,
+            "p50": "8.50 ms",
+            "p99": "13.41 ms",
+            "memMb": 26,
+            "cores": 1
+          }
+        }
+      },
+      {
+        "id": "seroni-ts-node",
+        "name": "Seroni TS (Node uWebSockets.js + postgres.js)",
+        "short": "Seroni TS Node",
+        "family": "seroni-ts-node",
+        "badge": "Node 24 uWS",
+        "group": "seroni",
+        "startupMs": 143,
+        "idleMb": 20,
+        "peakMb": 212,
+        "metrics": {
+          "text": {
+            "rps": 47509,
+            "cold": 0,
+            "p50": "1.32 ms",
+            "p99": "1.56 ms",
+            "memMb": 47,
+            "cores": 1
+          },
+          "json": {
+            "rps": 46939,
+            "cold": 0,
+            "p50": "1.34 ms",
+            "p99": "1.52 ms",
+            "memMb": 47,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 46225,
+            "cold": 0,
+            "p50": "1.37 ms",
+            "p99": "1.52 ms",
+            "memMb": 48,
+            "cores": 1
+          },
+          "post": {
+            "rps": 10604,
+            "cold": 0,
+            "p50": "5.91 ms",
+            "p99": "10.58 ms",
+            "memMb": 185,
+            "cores": 1.1
+          },
+          "posts": {
+            "rps": 2443,
+            "cold": 0,
+            "p50": "25.10 ms",
+            "p99": "38.68 ms",
+            "memMb": 211,
+            "cores": 1.1
+          },
+          "comment": {
+            "rps": 2539,
+            "cold": 0,
+            "p50": "24.66 ms",
+            "p99": "32.68 ms",
+            "memMb": 212,
+            "cores": 1.1
+          }
+        }
+      }
+    ],
+    "4": [
+      {
+        "id": "seroni-java",
+        "name": "Seroni Java (Vert.x io_uring + VirtualConnectionPool)",
+        "short": "Seroni Java",
+        "family": "seroni-java",
+        "badge": "Java 25 io_uring",
+        "group": "seroni",
+        "startupMs": 753,
+        "idleMb": 105,
+        "peakMb": 1201,
+        "metrics": {
+          "text": {
+            "rps": 205536,
+            "cold": 0,
+            "p50": "296 µs",
+            "p99": "1.31 ms",
+            "memMb": 1201,
+            "cores": 2.8
+          },
+          "json": {
+            "rps": 212410,
+            "cold": 0,
+            "p50": "294 µs",
+            "p99": "455 µs",
+            "memMb": 1099,
+            "cores": 2.9
+          },
+          "echo": {
+            "rps": 209055,
+            "cold": 0,
+            "p50": "298 µs",
+            "p99": "474 µs",
+            "memMb": 928,
+            "cores": 2.8
+          },
+          "post": {
+            "rps": 86478,
+            "cold": 0,
+            "p50": "669 µs",
+            "p99": "3.40 ms",
+            "memMb": 843,
+            "cores": 3.7
+          },
+          "posts": {
+            "rps": 17037,
+            "cold": 0,
+            "p50": "4.01 ms",
+            "p99": "5.42 ms",
+            "memMb": 806,
+            "cores": 3.4
+          },
+          "comment": {
+            "rps": 13225,
+            "cold": 0,
+            "p50": "4.37 ms",
+            "p99": "13.77 ms",
+            "memMb": 825,
+            "cores": 2.7
+          }
+        }
+      },
+      {
+        "id": "seroni-go",
+        "name": "Seroni Go (net/http + pgxpool)",
+        "short": "Seroni Go",
+        "family": "seroni-go",
+        "badge": "Go 1.27",
+        "group": "seroni",
+        "startupMs": 76,
+        "idleMb": 3,
+        "peakMb": 34,
+        "metrics": {
+          "text": {
+            "rps": 226283,
+            "cold": 0,
+            "p50": "262 µs",
+            "p99": "1.09 ms",
+            "memMb": 21,
+            "cores": 3.9
+          },
+          "json": {
+            "rps": 201996,
+            "cold": 0,
+            "p50": "293 µs",
+            "p99": "1.25 ms",
+            "memMb": 22,
+            "cores": 3.9
+          },
+          "echo": {
+            "rps": 217781,
+            "cold": 0,
+            "p50": "271 µs",
+            "p99": "1.22 ms",
+            "memMb": 22,
+            "cores": 3.9
+          },
+          "post": {
+            "rps": 67578,
+            "cold": 0,
+            "p50": "880 µs",
+            "p99": "2.15 ms",
+            "memMb": 28,
+            "cores": 3.9
+          },
+          "posts": {
+            "rps": 14045,
+            "cold": 0,
+            "p50": "4.39 ms",
+            "p99": "6.81 ms",
+            "memMb": 34,
+            "cores": 3.3
+          },
+          "comment": {
+            "rps": 12785,
+            "cold": 0,
+            "p50": "4.41 ms",
+            "p99": "13.18 ms",
+            "memMb": 31,
+            "cores": 2.6
+          }
+        }
+      },
+      {
+        "id": "seroni-rust",
+        "name": "Seroni Rust (hyper + sqlx)",
+        "short": "Seroni Rust",
+        "family": "seroni-rust",
+        "badge": "Rust 1.100",
+        "group": "seroni",
+        "startupMs": 65,
+        "idleMb": 1,
+        "peakMb": 6,
+        "metrics": {
+          "text": {
+            "rps": 310479,
+            "cold": 0,
+            "p50": "202 µs",
+            "p99": "359 µs",
+            "memMb": 3,
+            "cores": 3.8
+          },
+          "json": {
+            "rps": 309737,
+            "cold": 0,
+            "p50": "202 µs",
+            "p99": "359 µs",
+            "memMb": 3,
+            "cores": 3.8
+          },
+          "echo": {
+            "rps": 292836,
+            "cold": 0,
+            "p50": "214 µs",
+            "p99": "383 µs",
+            "memMb": 3,
+            "cores": 3.9
+          },
+          "post": {
+            "rps": 69595,
+            "cold": 0,
+            "p50": "910 µs",
+            "p99": "1.05 ms",
+            "memMb": 6,
+            "cores": 3.8
+          },
+          "posts": {
+            "rps": 15151,
+            "cold": 0,
+            "p50": "4.18 ms",
+            "p99": "5.07 ms",
+            "memMb": 6,
+            "cores": 3.5
+          },
+          "comment": {
+            "rps": 12466,
+            "cold": 0,
+            "p50": "4.57 ms",
+            "p99": "11.88 ms",
+            "memMb": 6,
+            "cores": 2.5
+          }
+        }
+      },
+      {
+        "id": "seroni-ts-bun",
+        "name": "Seroni TS (Bun.serve + Bun.SQL)",
+        "short": "Seroni TS Bun",
+        "family": "seroni-ts-bun",
+        "badge": "Bun 1.4",
+        "group": "seroni",
+        "startupMs": 91,
+        "idleMb": 6,
+        "peakMb": 29,
+        "metrics": {
+          "text": {
+            "rps": 72071,
+            "cold": 0,
+            "p50": "860 µs",
+            "p99": "1.26 ms",
+            "memMb": 18,
+            "cores": 1
+          },
+          "json": {
+            "rps": 71844,
+            "cold": 0,
+            "p50": "860 µs",
+            "p99": "1.26 ms",
+            "memMb": 16,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 71283,
+            "cold": 0,
+            "p50": "875 µs",
+            "p99": "1.23 ms",
+            "memMb": 17,
+            "cores": 1
+          },
+          "post": {
+            "rps": 31425,
+            "cold": 0,
+            "p50": "2.04 ms",
+            "p99": "2.96 ms",
+            "memMb": 21,
+            "cores": 1
+          },
+          "posts": {
+            "rps": 7077,
+            "cold": 0,
+            "p50": "8.43 ms",
+            "p99": "19.07 ms",
+            "memMb": 29,
+            "cores": 1.1
+          },
+          "comment": {
+            "rps": 9035,
+            "cold": 0,
+            "p50": "6.89 ms",
+            "p99": "14.85 ms",
+            "memMb": 29,
+            "cores": 0.9
+          }
+        }
+      },
+      {
+        "id": "seroni-ts-node",
+        "name": "Seroni TS (Node uWebSockets.js + postgres.js)",
+        "short": "Seroni TS Node",
+        "family": "seroni-ts-node",
+        "badge": "Node 24 uWS",
+        "group": "seroni",
+        "startupMs": 145,
+        "idleMb": 20,
+        "peakMb": 206,
+        "metrics": {
+          "text": {
+            "rps": 47162,
+            "cold": 0,
+            "p50": "1.32 ms",
+            "p99": "1.79 ms",
+            "memMb": 42,
+            "cores": 1
+          },
+          "json": {
+            "rps": 46566,
+            "cold": 0,
+            "p50": "1.34 ms",
+            "p99": "1.81 ms",
+            "memMb": 43,
+            "cores": 1
+          },
+          "echo": {
+            "rps": 45433,
+            "cold": 0,
+            "p50": "1.38 ms",
+            "p99": "1.88 ms",
+            "memMb": 43,
+            "cores": 1
+          },
+          "post": {
+            "rps": 13593,
+            "cold": 0,
+            "p50": "4.71 ms",
+            "p99": "7.80 ms",
+            "memMb": 174,
+            "cores": 1.1
+          },
+          "posts": {
+            "rps": 3336,
+            "cold": 0,
+            "p50": "16.86 ms",
+            "p99": "29.59 ms",
+            "memMb": 203,
+            "cores": 1.1
+          },
+          "comment": {
+            "rps": 3831,
+            "cold": 0,
+            "p50": "15.48 ms",
+            "p99": "26.41 ms",
+            "memMb": 206,
+            "cores": 1.1
+          }
+        }
+      }
+    ]
+  }
+}

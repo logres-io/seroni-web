@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="seroni">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="go-import" content="seroni.logres.io git https://github.com/logres-io/seroni">
+<title>Page not found — Seroni</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon-seroni.svg">
+<script>
+  (function () {
+    var stored = null;
+    try { stored = localStorage.getItem('logres-theme'); } catch (e) {}
+    var dark = stored === 'dark' || (!stored && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens/design-tokens.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); color: var(--text-primary); background: var(--bg-page); -webkit-font-smoothing: antialiased; }
+  main { max-width: 36rem; margin: 18vh auto 0; padding: 0 1.5rem; text-align: center; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; margin: 1rem 0 .75rem; }
+  p { color: var(--text-secondary); line-height: 1.6; }
+  a { color: var(--brand-soft-text); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/svg/seroni-mark.svg" alt="Seroni" width="36" height="36">
+  <h1>Page not found</h1>
+  <p>That address does not exist on seroni.logres.io.</p>
+  <p><a href="/">Seroni home</a> &middot; <a href="https://docs.logres.io/framework/">Documentation</a> &middot; <a href="https://logres.io">Logres</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-brand="seroni">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="go-import" content="seroni.logres.io git https://github.com/logres-io/seroni" />
+  <title>Seroni — Thin Application Frameworks for Go, Java 25, Rust, and TypeScript</title>
+  <meta name="description" content="Seroni is a thin, explicit, conformance-tested business service framework for Go 1.27, Java 25, Rust, and TypeScript (Bun & Node). Runs standalone in production on PostgreSQL, any OIDC provider, and SMTP — with optional native integration into Logres." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon-seroni.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('logres-theme'); } catch (e) {}
+      var dark = stored === 'dark' || (!stored && matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.dataset.theme = 'dark';
+    })();
+  </script>
+  <link rel="stylesheet" href="/tokens/design-tokens.css" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand-lockup">
+        <a class="brand-lockup" href="/">
+          <img src="/assets/svg/seroni-mark.svg" alt="Seroni" width="26" height="26" />
+          <span class="brand-name">SERONI</span>
+        </a>
+        <a class="brand-parent" href="https://logres.io">for Logres ↗</a>
+      </div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#modes">Standalone</a>
+          <a href="#languages">Languages</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="https://docs.logres.io/framework/">Docs</a>
+          <a href="https://github.com/logres-io">GitHub</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="toggleTheme()">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Standalone or Logres-Native · Go 1.27 · Java 25 · Rust · TypeScript · Apache 2.0</div>
+          <h1>Thin, Explicit Application Frameworks for Multi-Tenant Services.</h1>
+          <p class="lead">Atomic transactional-outbox use cases, tenant-scoped context, build-time checked SQL, durable workflows, typed OpenAPI &amp; MCP endpoints, and shared UI kits — without hiding the standard library or locking you into a control plane.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://docs.logres.io/framework/standalone/">Start Standalone</a>
+            <a class="btn btn-secondary" href="https://docs.logres.io/framework/">Full Documentation →</a>
+          </div>
+        </div>
+        <div class="code-card">
+          <div class="code-tabs" role="tablist">
+            <button class="code-tab active" type="button" onclick="showTab('go', this)">Go 1.27</button>
+            <button class="code-tab" type="button" onclick="showTab('java', this)">Java 25</button>
+            <button class="code-tab" type="button" onclick="showTab('rust', this)">Rust</button>
+            <button class="code-tab" type="button" onclick="showTab('ts', this)">TypeScript</button>
+          </div>
+          <pre class="code-body" id="tab-go"><span class="c-acc">$</span> go run seroni.logres.io/go/fwcli/cmd/seroni@latest new orders --standalone
+<span class="c-acc">$</span> cd orders &amp;&amp; make check
+<span class="c-acc">$</span> seronivet ./...
+
+<span class="c-dim">// Built directly on net/http, log/slog, crypto/*</span>
+<span class="c-dim">// Built-in PG SKIP LOCKED outbox worker, any OIDC, direct SMTP</span></pre>
+          <pre class="code-body" id="tab-java" style="display:none">&lt;dependency&gt;
+  &lt;groupId&gt;io.logres&lt;/groupId&gt;
+  &lt;artifactId&gt;seroni-core&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;io.logres&lt;/groupId&gt;
+  &lt;artifactId&gt;seroni-data&lt;/artifactId&gt;
+&lt;/dependency&gt;
+
+<span class="c-dim">// Vert.x 5 io_uring + virtual threads · VirtualConnectionPool</span>
+<span class="c-dim">// Error Prone + NullAway · zero-Docker embedded PostgreSQL 18 tests</span></pre>
+          <pre class="code-body" id="tab-rust" style="display:none">seroni-core = { git = "https://github.com/logres-io/seroni", tag = "rust-v0.6.1" }
+seroni-usecase = { git = "https://github.com/logres-io/seroni", tag = "rust-v0.6.1" }
+seroni-workflow = { git = "https://github.com/logres-io/seroni", tag = "rust-v0.6.1" }
+
+<span class="c-dim">// Typestate use cases · compile-time sqlx queries</span>
+<span class="c-dim">// Zero unsafe · optional seroni-logres crate</span></pre>
+          <pre class="code-body" id="tab-ts" style="display:none">import { createServerAdapter, createSqlClient } from "@seroni/runtime";
+import { createKysely } from "@seroni/db";
+import { compileApp, route, json } from "@seroni/http";
+
+<span class="c-dim">// Dual-runtime: Bun.serve + Bun.SQL on Bun · uWebSockets.js + postgres.js on Node</span>
+<span class="c-dim">// Strict erasable TS · Kysely typed SQL · ML-DSA-65 / OIDC · SKIP LOCKED outbox</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="container">
+        <h2 class="section-title">Standalone First. Plug Into Logres When You Scale.</h2>
+        <p class="section-sub">Every core Seroni module has zero compile-time or runtime dependency on a platform control plane. Start with PostgreSQL, any OIDC IdP, and SMTP — and add <code>seroni-logres</code> later with zero domain rewrites.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-kicker">Mode 01 · Standalone Production</div>
+            <h3>PostgreSQL + Any OIDC + SMTP</h3>
+            <p>Ship multi-replica services on day one using Seroni's built-in <code>FOR UPDATE SKIP LOCKED</code> PostgreSQL outbox worker (durable timers, workflows, long runs, retries, dead-letter, crash recovery), standard OIDC <code>ClaimsMapper</code> (Auth0, Keycloak, Entra ID, Cognito, Okta), and direct STARTTLS/TLS SMTP mail.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Mode 02 · Connected to Logres</div>
+            <h3>Multi-Service Platform Scale</h3>
+            <p>When you grow beyond one service, add the optional <code>seroni-logres</code> module to connect to <a href="https://logres.io" style="text-decoration:underline;"><strong>logres.io</strong></a> for cross-service event fan-out, dispatch pools, centralized IAM/field-worker identity, serverless functions, and operator console visibility.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="languages">
+      <div class="container">
+        <h2 class="section-title">Four Peer Languages. One Shared Conformance Suite.</h2>
+        <p class="section-sub">Every Seroni implementation obeys the same language-neutral specifications and passes shared conformance vectors for outbox semantics, canonical signing, rate limiting, auth, and tenant context.</p>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-kicker">Go 1.27 · seroni.logres.io</div>
+            <h3>Standard Library First</h3>
+            <p>Built on <code>net/http</code>, <code>log/slog</code>, <code>crypto/*</code>, and <code>sqlc</code>, with <code>seroni new</code>, <code>seronivet</code> static analyzers, NilAway, and templ + Datastar server-rendered UI.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Java 25 · io.logres:seroni-*</div>
+            <h3>Explicit &amp; Virtual Threads</h3>
+            <p>15 Maven modules on Vert.x 5 <code>io_uring</code> + <code>VirtualConnectionPool</code> with zero reflection, Error Prone + NullAway guardrails, checked SQL generation, and embedded PostgreSQL 18 tests.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Rust · seroni-*</div>
+            <h3>Typestate Guarantees</h3>
+            <p>32 workspace crates (<code>seroni-core</code> through <code>seroni-workflow</code>, with <code>seroni-logres</code> strictly opt-in), typestate use cases, compile-time checked SQL, <code>jiff</code> time, and zero <code>unsafe</code>.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">TypeScript · @seroni/*</div>
+            <h3>Dual-Runtime Bun &amp; Node</h3>
+            <p>Strict erasable ESM packages running natively on <code>Bun.serve</code> + <code>Bun.SQL</code> or Node <code>uWebSockets.js</code> + <code>postgres.js</code>, with Kysely typed SQL, ML-DSA-65 / OIDC auth, and shared conformance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <h2 class="section-title">Pinned-CPU Linux Benchmarks (Bare-Metal NVMe)</h2>
+        <p class="section-sub">All five Seroni runtimes measured head to head on GCP <code>c3-standard-22-lssd</code> (Intel Xeon Sapphire Rapids, Local NVMe SSD, PostgreSQL 18.7 <code>synchronous_commit=on</code>) with Seroni's full production middleware active and zero errors.</p>
+        <div id="seroni-benchmarks-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <h2 class="section-title">Everything a Business Service Needs — Nothing It Doesn't</h2>
+        <p class="section-sub">Opinionated where drift hurts (write path, tenancy, SQL, security, observability), invisible where your domain lives.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Capability</th><th>Standalone (PostgreSQL + optional Redis)</th><th>With Logres Platform</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Write Path &amp; Checked SQL</strong></td><td>Atomic use cases, optimistic locking, audit rows, compile-time SQL</td><td>Identical</td></tr>
+              <tr><td><strong>Durable Timers, Long Runs &amp; Workflows</strong></td><td>Built-in PG <code>OutboxWorker</code> (<code>SKIP LOCKED</code>, retries, recovery, prune)</td><td>Platform outbox processor + router + dispatch pools</td></tr>
+              <tr><td><strong>Sign-In &amp; Bearer Tokens</strong></td><td>Any OIDC IdP via <code>ClaimsMapper</code>, audience &amp; <code>token_use</code> controls</td><td>Logres OIDC, RBAC sync &amp; field-worker DPoP</td></tr>
+              <tr><td><strong>Transactional Mail</strong></td><td><code>mail.driver=smtp</code> (STARTTLS/TLS, CR/LF safe, zero PII logs)</td><td><code>mail.driver=platform</code> with suppression &amp; delivery outcomes</td></tr>
+              <tr><td><strong>UI Kits &amp; Admin</strong></td><td><code>@seroni/ui</code> (Nuxt UI / Vue) + server-rendered templ / JTE / <code>seroni-ui</code></td><td>Adds platform admin sections (events, jobs, users)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Seroni · Part of the <a href="https://logres.io" style="text-decoration:underline;">Logres</a> family · Apache 2.0</div>
+      <div class="footer-links">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="https://logres.io">Logres</a>
+        <a href="https://tarva.logres.io">Tarva</a>
+        <a href="https://docs.logres.io/framework/">Docs</a>
+        <a href="https://github.com/logres-io">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(lang, btn) {
+      ['go', 'java', 'rust', 'ts'].forEach(function (k) {
+        document.getElementById('tab-' + k).style.display = k === lang ? 'block' : 'none';
+      });
+      document.querySelectorAll('.code-tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+    function toggleTheme() {
+      var root = document.documentElement;
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      try { localStorage.setItem('logres-theme', next); } catch (e) {}
+    }
+  </script>
+  <script src="/assets/seroni-charts.js?v=20261215" defer></script>
+</body>
+</html>
