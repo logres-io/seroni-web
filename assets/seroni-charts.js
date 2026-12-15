@@ -20,16 +20,20 @@
   }
 
   let data = null;
+  let activeArch = "arm64";
   let activeTier = "4";
   let routeId = "post";
   let scalingRouteId = "post";
 
   function render() {
     if (!data) return;
+    const archList = data.archs || [];
+    const archMeta = archList.find((a) => a.id === activeArch) || archList[0] || { id: "amd64", label: "x86_64 (Xeon)", short: "x86_64", chip: "Intel Xeon Sapphire Rapids" };
+    const byTierMap = (data.byArch && data.byArch[activeArch]) || data.byTier || {};
     const tierMeta = data.tiers.find((t) => t.id === activeTier) || data.tiers[0];
     const activeRoute = data.routes.find((r) => r.id === routeId) || data.routes[0];
     const scalingRoute = data.routes.find((r) => r.id === scalingRouteId) || data.routes[0];
-    const tierRows = data.byTier[activeTier] || [];
+    const tierRows = byTierMap[activeTier] || [];
 
     const throughputRows = tierRows
       .map((app) => ({ app, m: app.metrics[activeRoute.id], val: app.metrics[activeRoute.id].rps }))
@@ -42,9 +46,9 @@
     const startupRows = tierRows.slice().sort((a, b) => a.startupMs - b.startupMs);
     const maxMs = Math.max(...startupRows.map((r) => r.startupMs), 1);
 
-    const by4 = data.byTier["4"] || [];
-    const by2 = data.byTier["2"] || [];
-    const by1 = data.byTier["1"] || [];
+    const by4 = byTierMap["4"] || [];
+    const by2 = byTierMap["2"] || [];
+    const by1 = byTierMap["1"] || [];
     const scalingRows = by4
       .map((a4) => {
         const a2 = by2.find((x) => x.id === a4.id);
@@ -56,6 +60,16 @@
       })
       .sort((a, b) => b.v4 - a.v4);
     const maxScale = Math.max(...scalingRows.flatMap((r) => [r.v1, r.v2, r.v4]), 1);
+
+    const archBtns =
+      archList.length > 1
+        ? `<div class="tb-seg" role="group" aria-label="CPU Architecture">${archList
+            .map(
+              (a) =>
+                `<button type="button" class="tb-btn${a.id === activeArch ? " active" : ""}" data-arch="${a.id}">${esc(a.label)}</button>`,
+            )
+            .join("")}</div>`
+        : "";
 
     const tierBtns = data.tiers
       .map(
@@ -168,11 +182,11 @@
       <div class="tb-card">
         <div class="tb-header">
           <div>
-            <div class="tb-kicker">Linux Container · Intel Xeon Sapphire Rapids · Pinned to ${esc(tierMeta.label)} (CPUs ${esc(tierMeta.cpus)}) · PostgreSQL 18.7 (Local NVMe)</div>
+            <div class="tb-kicker">Linux Container · ${esc(archMeta.chip)} · Pinned to ${esc(tierMeta.label)} (CPUs ${esc(tierMeta.cpus)}) · PostgreSQL 18.7 (Local NVMe)</div>
             <h3 class="tb-title">${esc(activeRoute.label)}</h3>
             <p class="tb-desc">${esc(activeRoute.desc)}</p>
           </div>
-          <div class="tb-seg" role="group" aria-label="Pinned Linux CPUs">${tierBtns}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${archBtns}<div class="tb-seg" role="group" aria-label="Pinned Linux CPUs">${tierBtns}</div></div>
         </div>
         <div class="tb-pills" role="tablist">${routePills}</div>
         <div class="tb-bars">${tpBars}</div>
@@ -216,10 +230,10 @@
       <div class="tb-card">
         <div class="tb-header">
           <div>
-            <div class="tb-kicker">Multi-Core Scaling · 1 CPU → 2 CPUs → 4 CPUs (Linux)</div>
+            <div class="tb-kicker">Multi-Core Scaling · ${esc(archMeta.chip)} · 1 → 2 → 4 CPUs</div>
             <h3 class="tb-title">Core Scaling (${esc(scalingRoute.short)})</h3>
           </div>
-          <div class="tb-seg" role="group" aria-label="Scaling route">${scaleBtns}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${archBtns}<div class="tb-seg" role="group" aria-label="Scaling route">${scaleBtns}</div></div>
         </div>
         <div class="tb-bars">${scaleBars}</div>
         <div class="tb-footer"><span class="tb-foot">Bars top to bottom: 1 CPU · 2 CPUs · 4 CPUs · TypeScript scales across cores via <code>HTTP_WORKERS=auto</code> (Linux <code>SO_REUSEPORT</code>)</span></div>
@@ -228,10 +242,10 @@
       <div class="tb-card">
         <div class="tb-header">
           <div>
-            <div class="tb-kicker">Complete Verified Numbers · ${esc(tierMeta.label)} (CPUs ${esc(tierMeta.cpus)})</div>
-            <h3 class="tb-title">All Six Seroni Runtimes — ${esc(tierMeta.label)}</h3>
+            <div class="tb-kicker">Complete Verified Numbers · ${esc(archMeta.chip)} · ${esc(tierMeta.label)} (CPUs ${esc(tierMeta.cpus)})</div>
+            <h3 class="tb-title">All Six Seroni Runtimes — ${esc(archMeta.short)} · ${esc(tierMeta.label)}</h3>
           </div>
-          <div class="tb-seg" role="group" aria-label="Pinned Linux CPUs">${tierBtns}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${archBtns}<div class="tb-seg" role="group" aria-label="Pinned Linux CPUs">${tierBtns}</div></div>
         </div>
         <div class="table-wrap">
           <table class="tb-table">
@@ -257,6 +271,12 @@
       </div>
     </div>`;
 
+    mount.querySelectorAll("[data-arch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeArch = btn.dataset.arch;
+        render();
+      });
+    });
     mount.querySelectorAll("[data-tier]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeTier = btn.dataset.tier;
@@ -277,10 +297,11 @@
     });
   }
 
-  fetch("/assets/seroni-benchmarks.json?v=20261215b")
+  fetch("/assets/seroni-benchmarks.json?v=20261215c")
     .then((r) => r.json())
     .then((json) => {
       data = json;
+      if (json.defaultArch) activeArch = json.defaultArch;
       render();
     })
     .catch((err) => {

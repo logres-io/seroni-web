@@ -148,7 +148,7 @@ import { compileApp, route, json } from "@seroni/http";
     <section class="section" id="benchmarks">
       <div class="container">
         <h2 class="section-title">Pinned-CPU Linux Benchmarks (Bare-Metal NVMe)</h2>
-        <p class="section-sub">All five Seroni runtimes measured head to head on GCP <code>c3-standard-22-lssd</code> (Intel Xeon Sapphire Rapids, Local NVMe SSD, PostgreSQL 18.7 <code>synchronous_commit=on</code>) with Seroni's full production middleware active and zero errors.</p>
+        <p class="section-sub">All six Seroni runtimes measured head to head on GCP <code>c4a-standard-16-lssd</code> (Google Axion ARM64, default) and <code>c3-standard-22-lssd</code> (Intel Xeon Sapphire Rapids x86_64), both with Local NVMe SSD, PostgreSQL 18.7 <code>synchronous_commit=on</code>, Seroni's full production middleware active, and zero errors.</p>
         <div id="seroni-benchmarks-mount"></div>
       </div>
     </section>
