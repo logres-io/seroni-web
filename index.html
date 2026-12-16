@@ -100,7 +100,7 @@ import { compileApp, route, json } from "@seroni/http";
     <section class="section" id="modes">
       <div class="container">
         <h2 class="section-title">Standalone First. Plug Into Logres When You Scale.</h2>
-        <p class="section-sub">Every core Seroni module has zero compile-time or runtime dependency on a platform control plane. Start with PostgreSQL, any OIDC IdP, and SMTP — and add <code>seroni-logres</code> later with zero domain rewrites.</p>
+        <p class="section-sub">Every core Seroni module has zero compile-time or runtime dependency on a platform control plane. Start with PostgreSQL, any OIDC IdP, and SMTP — and add <code>seroni-logres</code> / <code>@seroni/logres</code> later with zero domain rewrites.</p>
         <div class="grid-2">
           <div class="card">
             <div class="card-kicker">Mode 01 · Standalone Production</div>
@@ -110,7 +110,7 @@ import { compileApp, route, json } from "@seroni/http";
           <div class="card">
             <div class="card-kicker">Mode 02 · Connected to Logres</div>
             <h3>Multi-Service Platform Scale</h3>
-            <p>When you grow beyond one service, add the optional <code>seroni-logres</code> module to connect to <a href="https://logres.io" style="text-decoration:underline;"><strong>logres.io</strong></a> for cross-service event fan-out, dispatch pools, centralized IAM/field-worker identity, serverless functions, and operator console visibility.</p>
+            <p>When you grow beyond one service, add the optional <code>seroni-logres</code> / <code>@seroni/logres</code> module to connect to <a href="https://logres.io" style="text-decoration:underline;"><strong>logres.io</strong></a> for cross-service event fan-out, dispatch pools, centralized IAM/field-worker identity, serverless functions, and operator console visibility.</p>
           </div>
         </div>
       </div>
@@ -139,7 +139,7 @@ import { compileApp, route, json } from "@seroni/http";
           <div class="card">
             <div class="card-kicker">TypeScript · @seroni/*</div>
             <h3>Dual-Runtime Bun &amp; Node</h3>
-            <p>Strict erasable ESM packages running natively on <code>Bun.serve</code> + <code>Bun.SQL</code> or Node <code>uWebSockets.js</code> + <code>postgres.js</code>, with Kysely typed SQL, ML-DSA-65 / OIDC auth, and shared conformance.</p>
+            <p>16 strict erasable ESM packages running natively on <code>Bun.serve</code> + <code>Bun.SQL</code> or Node <code>uWebSockets.js</code> + <code>postgres.js</code>, with multi-core <code>SO_REUSEPORT</code> clustering, isolated background workers, Kysely typed SQL, ML-DSA-65 / OIDC auth, and shared conformance.</p>
           </div>
         </div>
       </div>
