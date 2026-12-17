@@ -35,11 +35,13 @@
 }
 
 [data-brand="seroni"] {
-  --brand-primary: #B45309;
-  --brand-primary-hover: #92400E;
-  --brand-accent: #F59E0B;
-  --brand-soft: #FFFBEB;
-  --brand-soft-text: #92400E;
+  --bg-page: #F5F6F8;
+  --bg-subtle: #EEEFF3;
+  --brand-primary: #4338CA;
+  --brand-primary-hover: #3730A3;
+  --brand-accent: #6366F1;
+  --brand-soft: #EEF2FF;
+  --brand-soft-text: #3730A3;
   --brand-on-primary: #FFFFFF;
 }
 
@@ -75,12 +77,12 @@
 }
 
 [data-theme="dark"][data-brand="seroni"], [data-theme="dark"] [data-brand="seroni"] {
-  --brand-primary: #F59E0B;
-  --brand-primary-hover: #FBBF24;
-  --brand-accent: #FBBF24;
-  --brand-soft: rgba(245, 158, 11, 0.14);
-  --brand-soft-text: #FCD34D;
-  --brand-on-primary: #1C1202;
+  --brand-primary: #818CF8;
+  --brand-primary-hover: #A5B4FC;
+  --brand-accent: #A5B4FC;
+  --brand-soft: rgba(129, 140, 248, 0.14);
+  --brand-soft-text: #C7D2FE;
+  --brand-on-primary: #0B0D2A;
 }
 
 [data-theme="dark"][data-brand="tarva"], [data-theme="dark"] [data-brand="tarva"] {

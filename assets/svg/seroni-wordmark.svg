@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 32" fill="none" role="img" aria-label="Seroni">
-  <path d="M2 16L14 4H20L8 16H2Z" fill="#B45309"/>
-  <path d="M5 24L21 8H26L10 24H5Z" fill="#F59E0B"/>
-  <path d="M12 28L24 16H26V20L18 28H12Z" fill="#FBBF24"/>
+  <path d="M2 16L14 4H20L8 16H2Z" fill="#4F46E5"/>
+  <path d="M5 24L21 8H26L10 24H5Z" fill="#818CF8"/>
+  <path d="M12 28L24 16H26V20L18 28H12Z" fill="#A5B4FC"/>
   <text x="34" y="23" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="2.2" fill="#141A17">SERONI</text>
 </svg>
